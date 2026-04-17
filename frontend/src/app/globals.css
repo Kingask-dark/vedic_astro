@@ -1,0 +1,256 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ══════════════════════════════════════════════════════════════
+   Google Fonts
+   ══════════════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+/* ══════════════════════════════════════════════════════════════
+   Base Layer Overrides
+   ══════════════════════════════════════════════════════════════ */
+@layer base {
+  body {
+    @apply bg-night-950 text-white font-sans antialiased;
+  }
+
+  /* Custom scrollbar for dark theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-night-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-cosmic-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-cosmic-500;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Component Layer — Reusable Classes
+   ══════════════════════════════════════════════════════════════ */
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    @apply relative overflow-hidden rounded-2xl border border-white/10
+           bg-white/5 backdrop-blur-xl shadow-2xl;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300
+           hover:border-cosmic-500/30 hover:bg-white/10 hover:shadow-cosmic-500/10;
+  }
+
+  /* Cosmic gradient button */
+  .btn-cosmic {
+    @apply relative inline-flex items-center justify-center gap-2 px-6 py-3
+           rounded-xl font-semibold text-white
+           bg-gradient-to-r from-cosmic-600 to-cosmic-500
+           hover:from-cosmic-500 hover:to-cosmic-400
+           transition-all duration-300 shadow-lg shadow-cosmic-500/25
+           hover:shadow-cosmic-500/40 hover:-translate-y-0.5
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0;
+  }
+
+  /* Gold accent button */
+  .btn-gold {
+    @apply relative inline-flex items-center justify-center gap-2 px-6 py-3
+           rounded-xl font-semibold text-night-950
+           bg-gradient-to-r from-gold-400 to-gold-500
+           hover:from-gold-300 hover:to-gold-400
+           transition-all duration-300 shadow-lg shadow-gold-500/25
+           hover:shadow-gold-500/40 hover:-translate-y-0.5;
+  }
+
+  /* Ghost/outline button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3
+           rounded-xl font-semibold text-white
+           border border-white/20 bg-transparent
+           hover:bg-white/10 hover:border-white/30
+           transition-all duration-300;
+  }
+
+  /* Form input */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl
+           bg-white/5 border border-white/10
+           text-white placeholder-white/30
+           focus:outline-none focus:ring-2 focus:ring-cosmic-500/50 focus:border-cosmic-500/50
+           transition-all duration-300;
+  }
+
+  /* Form label */
+  .input-label {
+    @apply block text-sm font-medium text-white/70 mb-1.5;
+  }
+
+  /* Section heading */
+  .section-heading {
+    @apply text-2xl md:text-3xl font-display font-bold
+           bg-gradient-to-r from-white to-white/60 bg-clip-text text-transparent;
+  }
+
+  /* Stat card */
+  .stat-card {
+    @apply glass-card p-5 flex flex-col gap-1;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-cosmic {
+    @apply badge bg-cosmic-500/20 text-cosmic-300 border border-cosmic-500/30;
+  }
+
+  .badge-gold {
+    @apply badge bg-gold-500/20 text-gold-300 border border-gold-500/30;
+  }
+
+  .badge-green {
+    @apply badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30;
+  }
+
+  .badge-red {
+    @apply badge bg-red-500/20 text-red-300 border border-red-500/30;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Animated Background Stars
+   ══════════════════════════════════════════════════════════════ */
+.stars-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 20% 50%, rgba(124,92,241,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, rgba(251,191,36,0.05) 0%, transparent 50%),
+              #0f0f1a;
+}
+
+.stars-bg::before,
+.stars-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.3), transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.2), transparent),
+    radial-gradient(1px 1px at 90px 40px, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.2), transparent),
+    radial-gradient(2px 2px at 160px 30px, rgba(255,255,255,0.3), transparent);
+  background-repeat: repeat;
+  background-size: 200px 100px;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+.stars-bg::after {
+  background-size: 300px 150px;
+  animation-delay: 2s;
+  animation-duration: 6s;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   North Indian Kundali Chart — SVG Styles
+   ══════════════════════════════════════════════════════════════ */
+.kundali-chart .house-border {
+  stroke: rgba(124, 92, 241, 0.4);
+  stroke-width: 1.5;
+  fill: transparent;
+  transition: all 0.3s ease;
+}
+
+.kundali-chart .house-border:hover {
+  fill: rgba(124, 92, 241, 0.08);
+  stroke: rgba(124, 92, 241, 0.7);
+}
+
+.kundali-chart .house-label {
+  fill: rgba(255, 255, 255, 0.3);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.kundali-chart .planet-text {
+  fill: #fbbf24;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+}
+
+.kundali-chart .planet-text.retrograde {
+  fill: #f87171;
+}
+
+.kundali-chart .ascendant-marker {
+  fill: rgba(251, 191, 36, 0.3);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Print / PDF Styles
+   ══════════════════════════════════════════════════════════════ */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .glass-card {
+    background: white !important;
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .kundali-chart .house-border {
+    stroke: #333 !important;
+  }
+
+  .kundali-chart .planet-text {
+    fill: #000 !important;
+  }
+
+  .kundali-chart .house-label {
+    fill: #666 !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Loading Spinner
+   ══════════════════════════════════════════════════════════════ */
+.loader {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(124, 92, 241, 0.2);
+  border-top: 3px solid #7c5cf1;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Light Mode Overrides
+   ══════════════════════════════════════════════════════════════ */
+.light body,
+body.light {
+  @apply bg-gray-50 text-gray-900;
+}
